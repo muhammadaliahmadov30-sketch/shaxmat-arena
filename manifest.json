@@ -1,0 +1,20 @@
+{
+  "name": "Shaxmat Arena 2026 — Jahon Chempionlari & 1000 Daraja",
+  "short_name": "Shaxmat Arena",
+  "description": "1000 darajali aqlli bot, 2026-2027 Jahon Chempionlari, ID orqali do'stlar bilan onlayn o'yin, coin va do'kon tizimi!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0f19",
+  "theme_color": "#f59e0b",
+  "lang": "uz",
+  "categories": ["games", "board", "strategy"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
