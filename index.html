@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Shaxmat Arena 2026 — 1000 Daraja, 15 Jahon Chempionlari & Onlayn</title>
+  <meta name="description" content="Shaxmat Arena 2026: Do'stlar bilan ID orqali onlayn shaxmat, 1000 darajali aqlli bot, 2026-2027 Jahon Chempionlari, coin va hashamatli do'kon!">
+  <meta name="keywords" content="shaxmat, shaxmat o'ynash, online shaxmat, javoxir sindarov, magnus carlsen, gukesh, shaxmat 2026, chess uzbek">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:title" content="Shaxmat Arena 2026 — Onlayn Shaxmat O'yini">
+  <meta property="og:description" content="Havola orqali kiring va do'stlar, 1000 darajali bot yoki 2026 Jahon Chempionlari bilan o'ynang!">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHomeBtn">
+        <img src="./assets/icon.svg" alt="Shaxmat Arena" class="brand-icon">
+        <div>
+          <span class="brand-title">SHAXMAT ARENA</span>
+          <span class="brand-sub">2026–2027 • 1000 Daraja</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Asosiy menyu">
+        <button class="nav-btn active" data-view="play">♟️ O'ynash</button>
+        <button class="nav-btn" data-view="levels">🤖 1000 Daraja</button>
+        <button class="nav-btn" data-view="champions">👑 Chempionlar</button>
+        <button class="nav-btn" data-view="online">🌐 Onlayn ID</button>
+        <button class="nav-btn" data-view="shop">💎 Do'kon</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="coin-pill" id="coinPillBtn" title="Coinlar va Do'kon">
+          <span>🪙</span>
+          <span id="coinCount">50</span>
+        </button>
+        <button class="icon-btn" id="shareTopBtn" title="Havolani ulashish">
+          <span>🔗</span>
+          <span class="hide-sm">Ulashish</span>
+        </button>
+        <button class="icon-btn" id="accountBtn" title="Google Akkaunt & Sozlamalar">
+          <span class="user-avatar-sm" id="userAvatarSm">S</span>
+          <span class="hide-sm" id="userNameSm">Profil</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- VIEW 1: PLAY ARENA -->
+    <section id="view-play" class="view-section">
+      <div class="quick-modes">
+        <button class="quick-mode-btn active" id="qmBot">
+          <span class="quick-mode-ico">🤖</span>
+          <span class="quick-mode-txt">Bot (1000 LVL)</span>
+        </button>
+        <button class="quick-mode-btn" id="qmChampions">
+          <span class="quick-mode-ico">👑</span>
+          <span class="quick-mode-txt">15 Chempion</span>
+        </button>
+        <button class="quick-mode-btn" id="qmFriend">
+          <span class="quick-mode-ico">🤝</span>
+          <span class="quick-mode-txt">Do'st bilan</span>
+        </button>
+        <button class="quick-mode-btn" id="qmOnline">
+          <span class="quick-mode-ico">🌐</span>
+          <span class="quick-mode-txt">Onlayn / ID</span>
+        </button>
+      </div>
+
+      <div class="arena-grid">
+        <!-- Board Column -->
+        <div class="board-column">
+          <!-- Top Player (Opponent) -->
+          <div class="player-bar" id="topPlayerBar">
+            <div class="player-meta">
+              <div class="player-badge" id="topAvatar">🤖</div>
+              <div style="min-width:0">
+                <div class="player-name" id="topName">Bot — 1-Daraja</div>
+                <div class="player-sub">
+                  <span id="topSubtitle">Elo ~250 • Yangi boshlovchi</span>
+                  <span class="captured-strip" id="topCaptured"></span>
+                </div>
+              </div>
+            </div>
+            <div class="clock-box" id="topClock">10:00</div>
+          </div>
+
+          <!-- Chess Board -->
+          <div class="board-frame" id="boardFrame">
+            <div class="board-grid" id="boardGrid" aria-label="Shaxmat doskasi"></div>
+          </div>
+
+          <!-- Bottom Player (You) -->
+          <div class="player-bar" id="bottomPlayerBar">
+            <div class="player-meta">
+              <div class="player-badge" id="bottomAvatar">♟️</div>
+              <div style="min-width:0">
+                <div class="player-name" id="bottomName">Siz (Oq)</div>
+                <div class="player-sub">
+                  <span id="bottomSubtitle">Tayyor</span>
+                  <span class="captured-strip" id="bottomCaptured"></span>
+                </div>
+              </div>
+            </div>
+            <div class="clock-box" id="bottomClock">10:00</div>
+          </div>
+        </div>
+
+        <!-- Control & Analysis Column -->
+        <aside class="panel-card">
+          <div class="mode-banner">
+            <div class="mode-title">
+              <span id="arenaModeTitle">🤖 Bot: 1-Daraja</span>
+              <span id="arenaRewardBadge" style="font-size:0.8rem;color:#fde68a;">🪙 +5 coin</span>
+            </div>
+            <div id="arenaModeSub" style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">
+              G'alaba qozonib keyingi darajani oching va coin yig'ing!
+            </div>
+          </div>
+
+          <!-- Tactical Insight Box -->
+          <div class="tactic-box">
+            <div class="tactic-label">
+              <span class="pulse-dot hidden" id="thinkingDot"></span>
+              <span id="tacticHeader">⚡ Taktik Tahlil & Debyut</span>
+            </div>
+            <div id="tacticText">O'yin boshlanishiga tayyor. Birinchi yurishingizni qiling!</div>
+          </div>
+
+          <!-- Action Controls -->
+          <div class="btn-row">
+            <button class="btn btn-primary" id="newGameBtn">🔄 Yangi O'yin</button>
+            <button class="btn btn-secondary" id="undoBtn">↩️ Orqaga</button>
+            <button class="btn btn-secondary" id="flipBoardBtn">🔃 Aylantirish</button>
+            <button class="btn btn-danger" id="resignBtn">🏳️ Taslim bo'lish</button>
+          </div>
+
+          <!-- Time Control / Color quick picker -->
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <label style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">Vaqt:</label>
+            <select id="timeControlSelect" class="input-box" style="width:auto;padding:6px 10px;font-size:0.8rem;">
+              <option value="0">Cheksiz</option>
+              <option value="60">1 daqiqa (Bullet)</option>
+              <option value="180">3 daqiqa (Blitz)</option>
+              <option value="600" selected>10 daqiqa (Rapid)</option>
+              <option value="1800">30 daqiqa (Klassik)</option>
+            </select>
+            <label style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">Rang:</label>
+            <select id="sideSelect" class="input-box" style="width:auto;padding:6px 10px;font-size:0.8rem;">
+              <option value="w">Oq</option>
+              <option value="b">Qora</option>
+            </select>
+          </div>
+
+          <!-- Move History -->
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Yurishlar tarixi</div>
+            <div class="moves-box" id="movesBox">
+              <div class="moves-grid" id="movesGrid"></div>
+            </div>
+          </div>
+
+          <!-- Online Chat (Visible when in online mode) -->
+          <div class="chat-box hidden" id="onlineChatBox">
+            <div style="font-size:0.76rem;font-weight:700;color:var(--cyan);">💬 Raqib bilan chat</div>
+            <div class="chat-msgs" id="chatMsgs"></div>
+            <div class="chat-input-row">
+              <input type="text" class="input-box" id="chatInput" placeholder="Xabar yozing..." style="padding:6px 10px;font-size:0.82rem;">
+              <button class="btn btn-cyan btn-sm" id="chatSendBtn">Yuborish</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 1000 LEVELS -->
+    <section id="view-levels" class="view-section hidden">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">🤖 1000 Darajali Bot</h1>
+          <p class="section-desc">Ketma-ketlikda o'ting: 1-darajadan boshlang (+5 🪙), har g'alabada keyingisi ochiladi — 1000-darajagacha (+10,000 🪙)!</p>
+        </div>
+        <div class="coin-pill" id="levelProgressPill" style="cursor:default;">
+          <span>🏁</span>
+          <span id="levelProgressText">1 / 1000 ochiq</span>
+        </div>
+      </div>
+
+      <div class="level-controls">
+        <div class="tier-chips" id="tierChips"></div>
+        <div class="level-jump-row">
+          <span style="font-size:0.85rem;font-weight:700;">Tezkor o'tish:</span>
+          <input type="range" min="1" max="1000" value="1" class="level-slider" id="levelSlider">
+          <input type="number" min="1" max="1000" value="1" class="input-box" id="levelJumpInput" style="width:90px;padding:7px 10px;">
+          <button class="btn btn-primary btn-sm" id="playJumpLevelBtn">O'ynash</button>
+        </div>
+        <div id="selectedTierSummary" style="font-size:0.82rem;color:var(--text-muted);"></div>
+        <div class="progress-track" aria-label="1000 daraja jarayoni">
+          <div class="progress-fill" id="levelProgressFill" style="width:0.1%;"></div>
+        </div>
+      </div>
+
+      <div class="level-grid" id="levelGrid"></div>
+    </section>
+
+    <!-- VIEW 3: 15 WORLD CHAMPIONS (2026-2027) -->
+    <section id="view-champions" class="view-section hidden">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">👑 2026–2027 Jahon Chempionlari (15 ta)</h1>
+          <p class="section-desc">Har bir chempion o'z debyut nazariyasi, FIDE darajasi va shaxsiy taktik uslubi bilan qotishsiz o'ynaydi!</p>
+        </div>
+      </div>
+      <div class="champions-grid" id="championsGrid"></div>
+    </section>
+
+    <!-- VIEW 4: ONLINE & FRIEND -->
+    <section id="view-online" class="view-section hidden">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">🌐 Do'stlar va Onlayn O'yin</h1>
+          <p class="section-desc">Bir qurilmada o'ynang, ID kod/havola yuboring yoki avto-raqib toping!</p>
+        </div>
+      </div>
+
+      <div class="online-grid">
+        <!-- Local Friend -->
+        <div class="online-card">
+          <h3>🤝 Do'st bilan (Shu qurilmada)</h3>
+          <p style="font-size:0.84rem;color:var(--text-muted);">Ikki kishi bitta telefon yoki kompyuterda navbatma-navbat o'ynaydi.</p>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;">
+            <input type="checkbox" id="autoFlipCheck">
+            <span>Har yurishdan keyin doskani aylantirish</span>
+          </label>
+          <button class="btn btn-primary" id="startFriendBtn">Do'st bilan boshlash</button>
+        </div>
+
+        <!-- Create Room ID -->
+        <div class="online-card">
+          <h3>🔗 ID kod yaratish va ulashish</h3>
+          <p style="font-size:0.84rem;color:var(--text-muted);">Xona yarating va ID kod yoki havolani Telegram/WhatsApp orqali do'stingizga yuboring.</p>
+          <div class="room-code-display" id="createdRoomCode">------</div>
+          <div class="btn-row">
+            <button class="btn btn-cyan" id="createRoomBtn">✨ Xona yaratish</button>
+            <button class="btn btn-secondary" id="copyRoomLinkBtn">📋 Havola nusxalash</button>
+          </div>
+          <div id="createRoomStatus" style="font-size:0.8rem;color:var(--text-muted);"></div>
+        </div>
+
+        <!-- Join by ID -->
+        <div class="online-card">
+          <h3>🎯 ID kod bilan ulanish</h3>
+          <p style="font-size:0.84rem;color:var(--text-muted);">Do'stingiz bergan 6 xonali ID kodni kiriting:</p>
+          <input type="text" class="input-box" id="joinCodeInput" placeholder="Masalan: A7K9P2" maxlength="12" style="text-transform:uppercase;letter-spacing:2px;font-weight:700;">
+          <button class="btn btn-primary" id="joinRoomBtn">🚀 Xonaga kirish</button>
+          <div id="joinRoomStatus" style="font-size:0.8rem;color:var(--text-muted);"></div>
+        </div>
+
+        <!-- Auto Matchmaking -->
+        <div class="online-card">
+          <h3>⚡ Avto-Raqib Topish</h3>
+          <p style="font-size:0.84rem;color:var(--text-muted);">Tizim sizni avtomatik ravishda hozir o'ynamoqchi bo'lgan raqib bilan bog'laydi.</p>
+          <button class="btn btn-cyan" id="autoMatchBtn">🔍 Raqib izlash</button>
+          <button class="btn btn-secondary hidden" id="cancelAutoBtn">✖️ Bekor qilish</button>
+          <div id="autoMatchStatus" style="font-size:0.8rem;color:var(--text-muted);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: SHOP -->
+    <section id="view-shop" class="view-section hidden">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">💎 Hashamatli Do'kon</h1>
+          <p class="section-desc">Darajalardan yig'ilgan coinlarga yangi doska va chiroyli figuralar sotib oling!</p>
+        </div>
+        <div class="coin-pill" style="cursor:default;">
+          <span>🪙 Balans:</span>
+          <span id="shopCoinBalance">50</span>
+        </div>
+      </div>
+
+      <div class="shop-tabs">
+        <button class="btn btn-primary" id="shopTabBoards">🟫 Doskalar (8)</button>
+        <button class="btn btn-secondary" id="shopTabPieces">♞ Figuralar (7)</button>
+      </div>
+
+      <div class="shop-grid" id="shopGrid"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav" aria-label="Mobil menyu">
+    <div class="mobile-nav-inner">
+      <button class="mob-btn active" data-view="play"><span class="ico">♟️</span><span>O'ynash</span></button>
+      <button class="mob-btn" data-view="levels"><span class="ico">🤖</span><span>1000 LVL</span></button>
+      <button class="mob-btn" data-view="champions"><span class="ico">👑</span><span>Chempion</span></button>
+      <button class="mob-btn" data-view="online"><span class="ico">🌐</span><span>Onlayn</span></button>
+      <button class="mob-btn" data-view="shop"><span class="ico">💎</span><span>Do'kon</span></button>
+    </div>
+  </nav>
+
+  <!-- Promotion Modal -->
+  <div class="modal-backdrop hidden" id="promoModal">
+    <div class="modal-card" style="max-width:360px;text-align:center;">
+      <h3 style="font-family:'Cinzel',serif;color:#fde68a;">Piyodani almashtirish</h3>
+      <p style="font-size:0.84rem;color:var(--text-muted);">Qaysi figuraga aylantirmoqchisiz?</p>
+      <div class="promo-grid" id="promoChoices"></div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div class="modal-backdrop hidden" id="gameOverModal">
+    <div class="modal-card" style="text-align:center;">
+      <div id="goEmoji" style="font-size:3rem;">🏆</div>
+      <h2 id="goTitle" style="font-family:'Cinzel',serif;color:#fde68a;">G'alaba!</h2>
+      <p id="goDesc" style="font-size:0.9rem;color:var(--text-muted);"></p>
+      <div id="goRewardBox" class="room-code-display hidden" style="border-color:var(--accent);color:#fde68a;font-size:1.1rem;letter-spacing:0.5px;"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="goNextBtn">➡️ Davom etish</button>
+        <button class="btn btn-secondary" id="goReplayBtn">🔄 Qayta o'ynash</button>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="goCloseBtn">Yopish</button>
+    </div>
+  </div>
+
+  <!-- Account / Cloud / Google Play Deploy Modal -->
+  <div class="modal-backdrop hidden" id="accountModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="font-family:'Cinzel',serif;color:#fde68a;">👤 Profil, Google & Ilova</h3>
+        <button class="icon-btn" id="closeAccountModal">✖️</button>
+      </div>
+
+      <div style="background:#0b101d;padding:12px;border-radius:12px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <div id="profileModalName" style="font-weight:800;">Shaxmatchi</div>
+          <div id="profileModalStatus" style="font-size:0.78rem;color:var(--text-muted);">Lokal saqlash faol (doimiy sahranit)</div>
+        </div>
+        <button class="btn btn-cyan btn-sm" id="googleSignInBtn">G Google bilan kirish</button>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="text" id="playerNameInput" class="input-box" placeholder="Ismingizni kiriting...">
+        <button class="btn btn-primary btn-sm" id="saveNameBtn">Saqlash</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+        <div style="background:#0b101d;padding:8px;border-radius:10px;">
+          <div style="font-size:0.7rem;color:var(--text-muted);">G'alabalar</div>
+          <div id="statWins" style="font-weight:800;color:var(--green);">0</div>
+        </div>
+        <div style="background:#0b101d;padding:8px;border-radius:10px;">
+          <div style="font-size:0.7rem;color:var(--text-muted);">Ochilgan LVL</div>
+          <div id="statLvl" style="font-weight:800;color:var(--accent);">1 / 1000</div>
+        </div>
+        <div style="background:#0b101d;padding:8px;border-radius:10px;">
+          <div style="font-size:0.7rem;color:var(--text-muted);">Chempionlar</div>
+          <div id="statChamps" style="font-weight:800;color:var(--cyan);">0 / 15</div>
+        </div>
+      </div>
+
+      <label style="display:flex;align-items:center;justify-content:space-between;font-size:0.86rem;font-weight:600;padding:4px 0;">
+        <span>🔊 Ovoz effektlari</span>
+        <input type="checkbox" id="soundToggleCheck" checked>
+      </label>
+
+      <!-- Firebase Config Collapsible -->
+      <details style="background:#0b101d;padding:10px;border-radius:10px;border:1px solid var(--border);font-size:0.8rem;">
+        <summary style="cursor:pointer;font-weight:700;color:#67e8f9;">☁️ Haqiqiy Google Akkaunt & Global Cloud (Firebase ulash)</summary>
+        <p style="color:var(--text-muted);margin:8px 0;">
+          Saytni serverga joylaganingizda haqiqiy Google orqali kirish va barcha qurilmalarda bulutli saqlash ishlashi uchun bepul Firebase loyihangizning JSON konfiguratsiyasini shu yerga joylashtiring:
+        </p>
+        <textarea id="firebaseCfgInput" rows="4" class="input-box" style="font-family:monospace;font-size:0.74rem;" placeholder='{"apiKey":"...","authDomain":"...","databaseURL":"...","projectId":"...","appId":"..."}'></textarea>
+        <button class="btn btn-cyan btn-sm" id="saveFirebaseBtn" style="margin-top:8px;width:100%;">Firebase ulash</button>
+      </details>
+
+      <!-- Google Play & Hosting Guide -->
+      <details style="background:#0b101d;padding:10px;border-radius:10px;border:1px solid var(--border);font-size:0.8rem;">
+        <summary style="cursor:pointer;font-weight:700;color:#fde68a;">📱 Google'ga chiqarish & Google Play ilova qilish</summary>
+        <ol style="padding-left:18px;margin-top:8px;color:var(--text-muted);display:flex;flex-direction:column;gap:5px;">
+          <li><b>Sayt qilish:</b> Ushbu papkani bepul <b>Netlify, Vercel, GitHub Pages</b> yoki <b>Firebase Hosting</b>ga yuklang — sizga darhol <code>https://...</code> havola beriladi va Google qidiruviga chiqadi.</li>
+          <li><b>Boshqalarga yuborish:</b> Yuqoridagi <b>Ulashish</b> tugmasi orqali do'stlaringizga to'g'ridan-to'g'ri havola yuboring.</li>
+          <li><b>Google Play ilova:</b> Sayt PWA sifatida tayyor! <b>PWABuilder.com</b> yoki <b>Bubblewrap (TWA)</b> ga sayt havolasini kiritsangiz, tayyor Android <code>.aab/.apk</code> fayl yaratib beradi va Google Play Console'ga joylashingiz mumkin.</li>
+        </ol>
+      </details>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary btn-sm" id="exportSaveBtn">⬇️ Saqlash (JSON)</button>
+        <button class="btn btn-secondary btn-sm" id="importSaveBtn">⬆️ Yuklash (JSON)</button>
+        <input type="file" id="importFileInput" accept=".json" class="hidden">
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toastBox"></div>
+
+  <!-- Optional CDN libraries (graceful fallback if offline) -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" defer></script>
+
+  <!-- App Core Scripts -->
+  <script src="./js/chess-rules.js"></script>
+  <script src="./js/champions-data.js"></script>
+  <script src="./js/shop-data.js"></script>
+  <script src="./js/sound.js"></script>
+  <script src="./js/storage-sync.js"></script>
+  <script src="./js/multiplayer.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
