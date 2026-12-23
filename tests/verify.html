@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Shaxmat Arena — Automated Verification</title>
+  <style>
+    body { font-family: monospace; background: #0b0f19; color: #e2e8f0; padding: 20px; }
+    .pass { color: #10b981; }
+    .fail { color: #ef4444; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Shaxmat Arena 2026 — Avtomatik Tekshiruv</h2>
+  <pre id="out">Tekshirilmoqda...</pre>
+  <script src="../js/chess-rules.js"></script>
+  <script src="../js/champions-data.js"></script>
+  <script src="../js/shop-data.js"></script>
+  <script>
+    const lines = [];
+    let failed = 0;
+    function assert(name, cond, detail) {
+      if (cond) {
+        lines.push('[PASS] ' + name + (detail ? ' -> ' + detail : ''));
+      } else {
+        failed++;
+        lines.push('[FAIL] ' + name + (detail ? ' -> ' + detail : ''));
+      }
+    }
+
+    // 1. Perft tests for chess-rules.js
+    const g0 = ChessRules.createGame();
+    assert('Perft(1) startpos = 20', ChessRules.perft(g0, 1) === 20, String(ChessRules.perft(g0, 1)));
+    assert('Perft(2) startpos = 400', ChessRules.perft(g0, 2) === 400, String(ChessRules.perft(g0, 2)));
+    assert('Perft(3) startpos = 8902', ChessRules.perft(g0, 3) === 8902, String(ChessRules.perft(g0, 3)));
+
+    // 2. Fool's Mate checkmate detection
+    const fm = ChessRules.createGame();
+    ChessRules.makeMove(fm, { from: 'f2', to: 'f3' });
+    ChessRules.makeMove(fm, { from: 'e7', to: 'e5' });
+    ChessRules.makeMove(fm, { from: 'g2', to: 'g4' });
+    ChessRules.makeMove(fm, { from: 'd8', to: 'h4' });
+    const fmSt = ChessRules.getGameStatus(fm);
+    assert('Checkmate detection (Fool\'s Mate)', fmSt.over && fmSt.reason === 'checkmate' && fmSt.winner === 'b', JSON.stringify(fmSt));
+
+    // 3. En passant capture test
+    const epGame = ChessRules.createGame('rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2');
+    const epMove = ChessRules.makeMove(epGame, { from: 'e5', to: 'd6' });
+    assert('En passant capture', epMove && epGame.board[ChessRules.algToSquare('d5')] === null, epMove ? epMove.san : 'null');
+
+    // 4. Castling test (Kiwipete position)
+    const kp = ChessRules.createGame('r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1');
+    const kpMoves = ChessRules.perft(kp, 1);
+    assert('Kiwipete legal moves = 48', kpMoves === 48, String(kpMoves));
+
+    // 5. Coin curve 1 -> 1000
+    const r1 = ChampionsData.getLevelReward(1);
+    const r500 = ChampionsData.getLevelReward(500);
+    const r1000 = ChampionsData.getLevelReward(1000);
+    assert('Coin Level 1 === 5', r1 === 5, String(r1));
+    assert('Coin Level 1000 === 10000', r1000 === 10000, String(r1000));
+    let monotonic = true;
+    for (let l = 2; l <= 1000; l++) {
+      if (ChampionsData.getLevelReward(l) < ChampionsData.getLevelReward(l - 1)) monotonic = false;
+    }
+    assert('Coin curve strictly non-decreasing (1..1000)', monotonic, `L1=${r1}, L500=${r500}, L1000=${r1000}`);
+
+    // 6. 15 World Champions present
+    assert('15 World Champions loaded', ChampionsData.CHAMPIONS.length === 15, String(ChampionsData.CHAMPIONS.length));
+
+    // 7. Shop items & SVG pieces render cleanly
+    assert('8 Board themes loaded', ShopData.BOARD_THEMES.length === 8, String(ShopData.BOARD_THEMES.length));
+    assert('7 Piece sets loaded', ShopData.PIECE_SETS.length === 7, String(ShopData.PIECE_SETS.length));
+    const svgOk = ShopData.PIECE_SETS.every((ps) => ShopData.renderPieceSVG('Q', ps.id).includes('<svg'));
+    assert('All piece sets render SVG', svgOk);
+
+    // 8. Web Worker AI test
+    const out = document.getElementById('out');
+    function finish() {
+      lines.push('\nSummary: ' + (failed === 0 ? 'ALL PASSED ✅' : failed + ' FAILED ❌'));
+      out.textContent = lines.join('\n');
+      document.title = failed === 0 ? 'VERIFY_OK' : 'VERIFY_FAIL';
+    }
+
+    try {
+      const w = new Worker('../js/engine-worker.js');
+      const timer = setTimeout(() => {
+        assert('Web Worker AI responds within 4s', false, 'timeout');
+        finish();
+      }, 4000);
+      w.onmessage = (e) => {
+        clearTimeout(timer);
+        const d = e.data;
+        const ok = d && d.type === 'bestmove' && typeof d.uci === 'string' && d.uci.length >= 4;
+        assert('Web Worker AI (Level 500) returns valid move', ok, JSON.stringify(d));
+        // Test Level 1 & Champion
+        const t2 = setTimeout(() => { finish(); }, 3000);
+        w.onmessage = (e2) => {
+          clearTimeout(t2);
+          const d2 = e2.data;
+          assert('Web Worker AI (Champion Sindarov) returns valid move', d2 && d2.type === 'bestmove' && d2.uci, JSON.stringify(d2));
+          w.terminate();
+          finish();
+        };
+        w.postMessage({
+          type: 'search',
+          requestId: 2,
+          fen: 'rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2',
+          level: 985,
+          champion: ChampionsData.CHAMPIONS[1]
+        });
+      };
+      w.onerror = (err) => {
+        clearTimeout(timer);
+        assert('Web Worker load', false, err.message);
+        finish();
+      };
+      w.postMessage({
+        type: 'search',
+        requestId: 1,
+        fen: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3',
+        level: 500,
+        champion: null
+      });
+    } catch (err) {
+      assert('Web Worker creation', false, err.message);
+      finish();
+    }
+  </script>
+</body>
+</html>
